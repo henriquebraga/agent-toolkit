@@ -19,13 +19,13 @@ Both are folders in `skills/` with a `SKILL.md` file, in the open [Agent Skills]
 
 2. Set `name` to the folder name. Use lowercase letters, numbers and single hyphens.
 3. Write a `description` that says what the skill does and when to use it, in under 1,024 characters. Agents decide whether to use a skill from this text alone, so include the words people use when they ask for the task.
-4. Replace the rest of the template with your instructions. If `SKILL.md` grows past 500 lines, move reference material into separate files in the same folder and link to them.
+4. Replace the rest of the template with your instructions. Keep `SKILL.md` short, because the agent loads all of it at once. Move reference material into separate files in the same folder and link to them.
 
 ## Keep it portable
 
 The same files have to work in different tools and with different models:
 
-- **Use only the standard fields** at the top of `SKILL.md`: `name`, `description`, `license`, `compatibility` and `metadata`. The format also has `allowed-tools`, but support for it varies.
+- **Use only the standard fields** at the top of `SKILL.md`: `name`, `description`, `license`, `compatibility` and `metadata`. The format also has `allowed-tools`, but the checks don't accept it, because it lets a skill act without asking the user.
 - **Describe the action, not the tool.** Write "search the code" or "ask the user". Leave out tool names, slash commands, model names and variables that only one product has, such as `$ARGUMENTS`.
 - **Don't depend on subagents.** Say how to do the same work without them.
 - **Link to files in the skill's folder** with relative paths, such as `references/checklist.md`.
@@ -34,22 +34,56 @@ The same files have to work in different tools and with different models:
 
 ## Test it
 
-1. Check the format. This needs [uv](https://docs.astral.sh/uv/):
+1. Run the checks. They need [uv](https://docs.astral.sh/uv/), and each message says which line to fix and how:
 
    ```bash
-   uvx --from skills-ref agentskills validate skills/my-skill
+   uv run scripts/check.py
    ```
 
-2. If you have Claude Code, check the plugin too:
+2. Let Git run them before every push from now on. You do this once in each clone:
 
    ```bash
-   claude plugin validate --strict .
+   git config core.hooksPath .githooks
    ```
+
+   To push unfinished work anyway, use `git push --no-verify`.
 
 3. Run the skill in at least two tools that use models from different providers. To try your local copy, copy its folder into `.agents/skills/` in a test project. For Claude Code, run `claude --plugin-dir .` here instead.
 4. For a workflow, also run it once after asking the agent not to use subagents.
 
-The format checks don't catch unclear instructions, so don't skip the last two steps. Say in your pull request which tools and models you used.
+The checks don't catch unclear instructions, so don't skip the last two steps. Say in your pull request which tools and models you used.
+
+## What the checks look for
+
+GitHub runs the same checks on every pull request. It can only be merged once they pass, but warnings don't stop it.
+
+**Security.** All of these stop a pull request:
+
+| Found in a skill | Why |
+| :- | :- |
+| Invisible characters, or ones that change the direction of the text | They can hide instructions |
+| Text that GitHub leaves out of the page, such as an HTML comment | The agent reads it, but people don't see it |
+| A download that goes straight into a shell, such as `curl … \| sh` | Nobody has read what it runs |
+| `allowed-tools`, or commands that run while the skill loads | They can skip the user's approval |
+| Hooks, MCP servers or anything else besides skills in the plugin | They can run without being asked for |
+| Symbolic links, and binary files other than images, fonts and PDFs | Nobody can review them in a pull request |
+
+**Size.** A long skill leaves the agent less room for the user's work:
+
+| What | Warns from | Stops from |
+| :- | :- | :- |
+| `SKILL.md` | 15 KB, about 5,000 tokens | 30 KB, or more than 500 lines |
+| Any other Markdown file | 30 KB | 75 KB |
+| All names and descriptions together, which load in every session | 6 KB | Never |
+
+**Format.** The checks also stop a pull request for:
+
+- a header that breaks the Agent Skills format or isn't portable
+- a link to a file that isn't in the skill's folder
+- text left over from the template
+- variables that aren't part of the format, such as `$ARGUMENTS`
+
+They only warn when a description doesn't say when to use the skill.
 
 ## Before you open a pull request
 
@@ -61,6 +95,14 @@ The format checks don't catch unclear instructions, so don't skip the last two s
 - If you ran a skill in a tool that the README lists as not tested, update that table.
 - Remove anything private, such as keys, tokens, personal file paths, client names and internal links.
 - Include only your own work, or work whose license lets you share it here under the [MIT license](LICENSE).
+
+## Review a pull request
+
+For maintainers. The checks can't tell whether clearly written instructions are harmful, so passing them isn't enough:
+
+- Read every changed skill and script. The summary of the **Check** run lists each skill's size and the files to read.
+- If it changes `scripts/`, `.githooks/` or `.github/`, read those changes before you run anything from it. They can weaken the checks.
+- If a check is wrong, fix the rule in `scripts/check.py` and add the case to `scripts/test_check.py`.
 
 ## Versions
 
