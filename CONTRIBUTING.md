@@ -53,6 +53,7 @@ The format checks don't catch unclear instructions, so don't skip the last two s
 
 ## Before you open a pull request
 
+- Always fill in every section of the [pull request template](.github/pull_request_template.md): Problem, Solution and Rationale.
 - Add the skill to the table in the [README](README.md), and describe the change under `Unreleased` in the [changelog](CHANGELOG.md).
 - If you ran a skill in a tool that the README lists as not tested, update that table.
 - Remove anything private, such as keys, tokens, personal file paths, client names and internal links.
