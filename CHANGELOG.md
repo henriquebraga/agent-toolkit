@@ -8,6 +8,7 @@ This file lists the changes in each release. The format follows [Keep a Changelo
 
 - Pull request template with Problem, Solution and Rationale sections, which contributors must always fill in.
 - Automatic releases. Every change that reaches `main` gets its own version, tag and GitHub release, and the changelog lists every pull request.
+- Automatic checks for the security, size and format of every skill. They run before each push and on every pull request.
 
 ### Changed
 

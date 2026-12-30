@@ -1,0 +1,23 @@
+#!/bin/sh
+# Checks the commits you push, the same way GitHub will.
+# Turn it on once in each clone: git config core.hooksPath .githooks
+# Skip it once: git push --no-verify
+set -e
+
+if ! command -v uv >/dev/null; then
+  echo "Install uv to check your skills before you push: https://docs.astral.sh/uv/" >&2
+  exit 1
+fi
+folder=$(mktemp -d)
+trap 'rm -rf "$folder"' EXIT
+
+# Git sends one line for each branch or tag in the push.
+while read -r _ commit _; do
+  case $commit in
+    *[!0]*) ;;
+    *) continue ;; # all zeros: it is being deleted
+  esac
+  mkdir -p "$folder/$commit"
+  git archive "$commit" | tar -xf - -C "$folder/$commit"
+  uv run scripts/check.py "$folder/$commit" </dev/null
+done

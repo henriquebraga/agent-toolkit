@@ -17,7 +17,7 @@ Your agent uses a skill when its description matches what you ask for. You can a
 
 ## Install
 
-Skills and workflows act with the permissions you give your agent, so read one before you run it. Workflows can start several agents, which uses up your plan or API budget faster than a normal request.
+Skills and workflows act with the permissions you give your agent, so read one before you run it. Every pull request is [checked](CONTRIBUTING.md#what-the-checks-look-for) for hidden text, risky commands and size, but that doesn't prove a skill is safe. Workflows can start several agents, which uses up your plan or API budget faster than a normal request.
 
 ### Any tool
 
