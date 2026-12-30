@@ -4,6 +4,10 @@ This file lists the changes in each release. The format follows [Keep a Changelo
 
 ## [Unreleased]
 
+<!-- Add new entries above this line. Releases below are written automatically. -->
+
+## [0.2.0] - 2026-12-30
+
 ### Added
 
 - Pull request template with Problem, Solution and Rationale sections, which contributors must always fill in.
@@ -21,7 +25,12 @@ This file lists the changes in each release. The format follows [Keep a Changelo
 
 - The `workflows/` folder and the `workflow.js` template. Use `templates/workflow.md` instead.
 
-<!-- Add new entries above this line. Releases below are written automatically. -->
+### Pull requests
+
+- Make skills and workflows work with any agent tool ([#1](https://github.com/henriquebraga/agent-toolkit/pull/1)) by @henriquebraga
+- Add pull request template ([#2](https://github.com/henriquebraga/agent-toolkit/pull/2)) by @henriquebraga
+- Release a new version for every change on main ([#3](https://github.com/henriquebraga/agent-toolkit/pull/3)) by @henriquebraga
+- Check the security, size and format of every skill ([#4](https://github.com/henriquebraga/agent-toolkit/pull/4)) by @henriquebraga
 
 ## [0.1.0] - 2026-12-30
 
