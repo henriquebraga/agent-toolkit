@@ -7,6 +7,7 @@ This file lists the changes in each release. The format follows [Keep a Changelo
 ### Added
 
 - Pull request template with Problem, Solution and Rationale sections, which contributors must always fill in.
+- Automatic releases. Every change that reaches `main` gets its own version, tag and GitHub release, and the changelog lists every pull request.
 
 ### Changed
 
@@ -18,6 +19,8 @@ This file lists the changes in each release. The format follows [Keep a Changelo
 ### Removed
 
 - The `workflows/` folder and the `workflow.js` template. Use `templates/workflow.md` instead.
+
+<!-- Add new entries above this line. Releases below are written automatically. -->
 
 ## [0.1.0] - 2026-12-30
 

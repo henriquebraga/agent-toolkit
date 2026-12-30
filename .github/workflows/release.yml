@@ -1,0 +1,31 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+  # Only for recovery. It releases whatever is still unreleased.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
+
+# If GitHub cancels a waiting run, the next one releases its changes too.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Version, tag and publish every unreleased change
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/release.py --publish
