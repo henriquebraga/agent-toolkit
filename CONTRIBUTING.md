@@ -54,32 +54,37 @@ The format checks don't catch unclear instructions, so don't skip the last two s
 ## Before you open a pull request
 
 - Always fill in every section of the [pull request template](.github/pull_request_template.md): Problem, Solution and Rationale.
-- Add the skill to the table in the [README](README.md), and describe the change under `Unreleased` in the [changelog](CHANGELOG.md).
+- Give it a clear title that says what changes. The title goes in the changelog and the release notes.
+- Add the skill to the table in the [README](README.md).
+- If users will notice the change, describe it in the [changelog](CHANGELOG.md), under `Unreleased` and above the comment line. Pull requests are listed there automatically, so smaller changes don't need an entry.
+- Leave the version number alone. It goes up by itself after the merge.
 - If you ran a skill in a tool that the README lists as not tested, update that table.
 - Remove anything private, such as keys, tokens, personal file paths, client names and internal links.
 - Include only your own work, or work whose license lets you share it here under the [MIT license](LICENSE).
 
 ## Versions
 
-The version number is in `.claude-plugin/plugin.json`, and it covers the whole toolkit. People who installed the Claude Code plugin get a change only when it goes up:
+The version number covers the whole toolkit. Every change that reaches `main` gets its own version, including changes to the docs. A label on the pull request decides which number goes up:
 
-| Change | Version |
-| :- | :- |
-| Rename or remove a skill, or change the input it expects | 0.1.0 → 0.2.0, or 1.0.0 → 2.0.0 once the project reaches 1.0 |
-| Add a skill or a workflow | 0.1.0 → 0.2.0 |
-| Fix or improve an existing one | 0.1.0 → 0.1.1 |
+| Change | Label | Version |
+| :- | :- | :- |
+| Rename or remove a skill, or change the input it expects | `release:major` | 0.1.0 → 0.2.0, or 1.0.0 → 2.0.0 once the project reaches 1.0 |
+| Add a skill or a workflow | `release:minor` | 0.1.0 → 0.2.0 |
+| Anything else, such as a fix or a change to the docs | `release:patch` or none | 0.1.0 → 0.1.1 |
+
+Only maintainers can add labels, so say in your pull request if it needs one of the first two. A commit pushed to `main` without a pull request counts as a fix.
 
 ## Release
 
-For maintainers, right after merging a change to a skill or workflow:
+Releases are automatic. For maintainers, set the label **before** merging, because the version is chosen right after.
 
-1. Raise `version` in `.claude-plugin/plugin.json`.
-2. In the changelog, move the entries under `Unreleased` to a new heading with the version and date.
-3. Run the checks in [Test it](#test-it), then commit and push.
-4. Create the release, with the new version in place of `0.2.0`:
+The [release workflow](.github/workflows/release.yml) then updates `.claude-plugin/plugin.json` and the changelog, tags the version and publishes a GitHub release. Users of the Claude Code plugin and `gh skill` get the change from there.
 
-   ```bash
-   gh release create v0.2.0 --target main --title v0.2.0 --notes "See CHANGELOG.md"
-   ```
+To see what would be released from `main` now, without changing anything:
 
-Don't skip the last step. `gh skill install` uses the latest release, so changes on `main` don't reach those users until there is a new one.
+```bash
+git fetch --tags origin
+python3 scripts/release.py
+```
+
+If a run fails, fix the cause and run the workflow again from the **Actions** tab. It picks up everything that wasn't released.
