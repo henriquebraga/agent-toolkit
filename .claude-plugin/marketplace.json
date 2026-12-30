@@ -1,0 +1,14 @@
+{
+  "name": "henriquebraga",
+  "description": "Skills and multi-agent workflows for Claude Code",
+  "owner": {
+    "name": "henriquebraga",
+    "url": "https://github.com/henriquebraga"
+  },
+  "plugins": [
+    {
+      "name": "toolkit",
+      "source": "./"
+    }
+  ]
+}

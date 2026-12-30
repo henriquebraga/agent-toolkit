@@ -1,0 +1,7 @@
+# Secrets and local settings
+.env
+.env.*
+.claude/settings.local.json
+
+# Operating system files
+.DS_Store

@@ -1,0 +1,14 @@
+{
+  "name": "toolkit",
+  "displayName": "Agent Toolkit",
+  "version": "0.1.0",
+  "description": "Skills and multi-agent workflows for Claude Code",
+  "author": {
+    "name": "henriquebraga",
+    "url": "https://github.com/henriquebraga"
+  },
+  "homepage": "https://github.com/henriquebraga/agent-toolkit",
+  "repository": "https://github.com/henriquebraga/agent-toolkit",
+  "license": "MIT",
+  "keywords": ["skills", "workflows", "agents"]
+}
