@@ -4,6 +4,17 @@ This file lists the changes in each release. The format follows [Keep a Changelo
 
 ## [Unreleased]
 
+### Changed
+
+- The toolkit is no longer only for Claude Code. Skills and workflows now target any tool that supports the Agent Skills format, and the Claude Code plugin is one way to install them.
+- Workflows are now skills in `skills/`, written as instructions instead of a script that only Claude Code can run.
+- Contribution guide with rules for keeping skills portable, a format check and testing in more than one tool.
+- Releases are now GitHub releases with tags like `v0.2.0`. The first one was tagged `toolkit--v0.1.0`.
+
+### Removed
+
+- The `workflows/` folder and the `workflow.js` template. Use `templates/workflow.md` instead.
+
 ## [0.1.0] - 2026-12-30
 
 ### Added

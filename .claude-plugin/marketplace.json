@@ -1,6 +1,6 @@
 {
   "name": "henriquebraga",
-  "description": "Skills and multi-agent workflows for Claude Code",
+  "description": "Skills and multi-agent workflows for any coding agent that supports Agent Skills",
   "owner": {
     "name": "henriquebraga",
     "url": "https://github.com/henriquebraga"
