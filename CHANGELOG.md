@@ -4,6 +4,10 @@ This file lists the changes in each release. The format follows [Keep a Changelo
 
 ## [Unreleased]
 
+### Added
+
+- Pull request template with Problem, Solution and Rationale sections, which contributors must always fill in.
+
 ### Changed
 
 - The toolkit is no longer only for Claude Code. Skills and workflows now target any tool that supports the Agent Skills format, and the Claude Code plugin is one way to install them.
