@@ -2,8 +2,6 @@
 
 Skills and multi-agent workflows for coding agents. They use the open [Agent Skills](https://agentskills.io) format, so they aren't tied to one tool or model.
 
-This is the starting structure. The first skills and workflows haven't been added yet, so there is nothing to install for now.
-
 ## What's inside
 
 - A **skill** is a set of instructions for one task.
@@ -11,7 +9,7 @@ This is the starting structure. The first skills and workflows haven't been adde
 
 | Name | Type | What it does |
 | :- | :- | :- |
-| None yet | | |
+| [multi-agent-security-audit](skills/multi-agent-security-audit/SKILL.md) | Workflow | Audits a pull request, a commit range or a whole project with 11 security specialists, then tries to disprove each finding. Only reads the code. |
 
 Your agent uses a skill when its description matches what you ask for. You can also ask for one by name.
 
