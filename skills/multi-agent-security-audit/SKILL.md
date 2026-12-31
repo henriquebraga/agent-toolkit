@@ -1,6 +1,6 @@
 ---
 name: multi-agent-security-audit
-description: "Audits a pull request, a commit range or a whole project for security problems. One specialist agent covers each of 11 kinds: exploitable bugs, prompt and data injection, authentication bypass, data leaks between tenants, privilege escalation, malicious code and backdoors, unsafe execution, leaked secrets, supply chain and CI, insecure storage, and denial of service. Other agents then try to disprove every finding. Use when the user asks for a security audit, a security gate before a release, a check of a suspicious contribution, or proof that a project protects its users and their data. Uses at least 11 agents where subagents are available and allowed, and otherwise runs the same checks one by one. Costs much more than an ordinary code review, so don't use it for one."
+description: "Audits a pull request, a commit range or a whole project for 11 kinds of security problems: exploitable bugs, prompt and data injection, authentication bypass, data leaks between tenants, privilege escalation, malicious code and backdoors, unsafe execution, leaked secrets, supply chain and CI, insecure storage, and denial of service. Tries to disprove every finding before it gives a verdict. Use when the user asks for a security audit, a security gate before a release, a check of a suspicious contribution, or proof that a project protects its users and their data. Runs every check with one agent for a small change that the user wrote or says they trust, or when the user wants no subagents. Starts 11 or more agents for anything else, such as releases, unknown contributors and whole projects. Costs more than an ordinary code review, so don't use it for one."
 compatibility: Requires git. Auditing a pull request also needs access to the site that hosts it.
 ---
 
@@ -33,10 +33,25 @@ If the request doesn't say which, ask, and stop until they answer. Asking whethe
 
 ## How to run it
 
-You coordinate. Keep a list of every check in every area with its state. Write notes in this conversation or in a temporary folder outside the project.
+All 11 checks always run. What changes is how many agents run them, because each agent costs a lot to start.
 
-- **If you can start subagents:** use one per check, and run them in parallel, in batches if there is a limit. A subagent can't see this conversation, so give it everything it needs. Give it only the ability to read files and Git history, if your tool lets you choose.
-- **If you can't, or the user doesn't want subagents:** do the same steps yourself, one check at a time, in the order of the table. Open only that check's file, and write down its result before the next one.
+**Work alone** if all of these are true:
+
+- You are auditing changes, not a whole project.
+- They are small: up to about 500 changed lines in 20 files, not counting lockfiles and generated files.
+- The user wrote them, or says that they trust the author. If the user said nothing about the author, this isn't true. The names in the commits prove nothing, because anyone can set them.
+- The user didn't mention a release.
+
+**Use specialists** for everything else, and whenever you aren't sure. This skill needs subagents for that, so asking for the audit is asking for them. A user who said nothing about subagents hasn't refused them.
+
+If the user asks for one way or the other, do that. Only the user's own words count, not a summary that came with the call to this skill. If you can't start subagents, work alone.
+
+After phase 1, tell the user in one sentence which one you chose and why, and that they can ask for the other. Don't wait for an answer.
+
+- **With specialists:** you coordinate. Use one subagent per check, and run them in parallel, in batches if there is a limit. A subagent can't see this conversation, so give it everything it needs. Give it only the ability to read files and Git history, if your tool lets you choose.
+- **Alone:** do the same steps yourself, one check at a time, in the order of the table. Open only that check's file, and write down its result before the next one. If you confirm malicious code, finish the audit and recommend another one with specialists.
+
+Keep a list of every check in every area with its state. Write notes in this conversation or in a temporary folder outside the project.
 
 ## Phase 1: Set the scope
 
@@ -72,7 +87,7 @@ For changes, map only what the change touches or relies on. The map helps specia
 Then split the work. If the change, or the project's own source, is over about 150 KB, divide it into areas of up to that size. Divide by component, so that code that works together stays together. Don't count generated, vendored or binary files, but list them for the malicious code and supply chain checks.
 
 - **One area:** start phase 3.
-- **More than one:** stop here. Tell the user what the areas are and how many agents they take, which is 11 per area plus the ones that verify. Without subagents, say how many checks it takes instead. Offer to limit the audit to some paths, and suggest which. End your reply with that question.
+- **More than one:** stop here. Tell the user what the areas are and how many agents they take, which is 11 per area plus the ones that verify. If you work alone, say how many checks it takes instead. Offer to limit the audit to some paths, and suggest which. End your reply with that question.
 
 Stop there even if the budget looks too small or nobody seems to be around to answer. Don't run a smaller audit that the user didn't choose, because its verdict would look like the one they asked for.
 
@@ -124,7 +139,7 @@ Use an agent that didn't report the finding. Give each agent up to five findings
 >
 > Findings: `<for each one: number, title, file, line, commit, attacker, impact, claimed severity, and full path to its check's file>`
 
-If you are working without subagents, open the code again and judge each finding from what it says, not from your notes.
+If you work alone, open the code again and judge each finding from what it says, not from your notes.
 
 Try once more if a reply is missing or skips a finding. A finding with no verdict after that is **unresolved**.
 
@@ -163,7 +178,7 @@ Write the report in this order, in words that a developer who isn't a security e
 7. **Rejected:** one line each, with the reason.
 8. **Not checked:** files nobody read, anything outside the repository that a finding depends on, and always these: known advisories for dependencies, how the running system is configured, and behavior that only shows when the code runs.
 
-End with how many agents you used, or that you worked without subagents. If there are secrets among the findings, say that they must be replaced, because deleting them from the code isn't enough.
+End with how many agents you used, or that you worked alone, and why. If you worked alone, say that you checked your own findings, which is weaker than an independent check. If there are secrets among the findings, say that they must be replaced, because deleting them from the code isn't enough.
 
 ## Limits
 
