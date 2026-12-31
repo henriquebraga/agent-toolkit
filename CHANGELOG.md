@@ -6,6 +6,12 @@ This file lists the changes in each release. The format follows [Keep a Changelo
 
 <!-- Add new entries above this line. Releases below are written automatically. -->
 
+## [0.2.1] - 2026-12-31
+
+### Pull requests
+
+- Add instructions for coding agents ([#5](https://github.com/henriquebraga/agent-toolkit/pull/5)) by @henriquebraga
+
 ## [0.2.0] - 2026-12-30
 
 ### Added
