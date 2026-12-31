@@ -4,6 +4,10 @@ This file lists the changes in each release. The format follows [Keep a Changelo
 
 ## [Unreleased]
 
+### Changed
+
+- `multi-agent-security-audit` now uses one agent for small changes that you wrote or say you trust, which costs much less. Releases, unknown contributors, whole projects and unclear cases still get one specialist for each kind of problem. All 11 checks run either way, and you can ask for either.
+
 <!-- Add new entries above this line. Releases below are written automatically. -->
 
 ## [0.2.2] - 2026-12-31

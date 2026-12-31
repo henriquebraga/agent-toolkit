@@ -9,7 +9,7 @@ Skills and multi-agent workflows for coding agents. They use the open [Agent Ski
 
 | Name | Type | What it does |
 | :- | :- | :- |
-| [multi-agent-security-audit](skills/multi-agent-security-audit/SKILL.md) | Workflow | Audits a pull request, a commit range or a whole project with 11 security specialists, then tries to disprove each finding. Only reads the code. |
+| [multi-agent-security-audit](skills/multi-agent-security-audit/SKILL.md) | Workflow | Audits a pull request, a commit range or a whole project for 11 kinds of security problems, then tries to disprove each finding. Uses one agent for small changes from people you trust, and 11 or more for the rest. Only reads the code. |
 
 Your agent uses a skill when its description matches what you ask for. You can also ask for one by name.
 
