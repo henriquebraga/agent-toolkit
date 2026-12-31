@@ -6,7 +6,7 @@ This file lists the changes in each release. The format follows [Keep a Changelo
 
 ### Added
 
-- `multi-agent-security-audit`, the first workflow. It audits a pull request, a commit range or a whole project with one agent for each of 11 kinds of security problem. Other agents then try to disprove every finding. It only reads the code, and its files explain each check in plain words.
+- `multi-agent-security-audit`, the first workflow. It audits a pull request, a commit range or a whole project for 11 kinds of security problems, and tries to disprove every finding. It uses one agent for small changes from people you trust, and one for each kind of problem for releases, unknown contributors and whole projects. It only reads the code, and its files explain each check in plain words.
 
 <!-- Add new entries above this line. Releases below are written automatically. -->
 
